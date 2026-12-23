@@ -2,7 +2,7 @@
   "name": "html-inline-preview",
   "displayName": "HTML 內嵌預覽",
   "description": "點擊 HTML 檔案直接在 VS Code 分頁內預覽網頁，並可從上方控制列一鍵切換為文字編輯器。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "local",
   "license": "MIT",
   "private": true,

@@ -4,8 +4,10 @@
 
 ## 安裝
 
+從 [Releases](https://github.com/havefree456/html-inline-preview/releases) 下載 `.vsix` 後執行：
+
 ```bash
-code --install-extension html-inline-preview-0.1.0.vsix
+code --install-extension html-inline-preview-0.1.1.vsix
 ```
 
 或在 Extensions 面板右上角的 `…` 選 **Install from VSIX…**。用 Remote-SSH / WSL 時，要安裝在遠端那一側。

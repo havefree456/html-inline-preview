@@ -2,6 +2,7 @@
 test/**
 node_modules/**
 jsconfig.json
+preview.png
 package-lock.json
 **/*.vsix
 .gitignore
