@@ -1,0 +1,136 @@
+{
+  "name": "html-inline-preview",
+  "displayName": "HTML 內嵌預覽",
+  "description": "點擊 HTML 檔案直接在 VS Code 分頁內預覽網頁，並可從上方控制列一鍵切換為文字編輯器。",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "html",
+    "preview",
+    "預覽"
+  ],
+  "main": "./src/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "在受限模式下仍可預覽，但不會執行網頁內的 JavaScript。"
+    }
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "htmlInlinePreview.preview",
+        "displayName": "HTML 預覽",
+        "priority": "default",
+        "selector": [
+          { "filenamePattern": "file:/**/*.html" },
+          { "filenamePattern": "file:/**/*.htm" },
+          { "filenamePattern": "vscode-remote:/**/*.html" },
+          { "filenamePattern": "vscode-remote:/**/*.htm" }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "htmlInlinePreview.openPreview",
+        "title": "切換為網頁預覽",
+        "category": "HTML 預覽",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "htmlInlinePreview.openPreviewToSide",
+        "title": "在側邊開啟網頁預覽",
+        "category": "HTML 預覽",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "htmlInlinePreview.openSource",
+        "title": "切換為文字編輯器",
+        "category": "HTML 預覽",
+        "icon": "$(code)"
+      },
+      {
+        "command": "htmlInlinePreview.openSourceToSide",
+        "title": "在側邊開啟文字編輯器",
+        "category": "HTML 預覽",
+        "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "htmlInlinePreview.reload",
+        "title": "重新整理預覽",
+        "category": "HTML 預覽",
+        "icon": "$(refresh)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "htmlInlinePreview.openPreview",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorTextFocus && editorLangId == html && !isInDiffEditor && resourceScheme =~ /^(file|vscode-remote)$/"
+      },
+      {
+        "command": "htmlInlinePreview.openSource",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "activeCustomEditorId == htmlInlinePreview.preview"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "htmlInlinePreview.openPreview",
+          "alt": "htmlInlinePreview.openPreviewToSide",
+          "group": "navigation",
+          "when": "!activeCustomEditorId && !isInDiffEditor && resourceExtname =~ /^\\.html?$/i && resourceScheme =~ /^(file|vscode-remote)$/"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "htmlInlinePreview.openPreview",
+          "when": "!activeCustomEditorId && resourceExtname =~ /^\\.html?$/i"
+        },
+        {
+          "command": "htmlInlinePreview.openPreviewToSide",
+          "when": "!activeCustomEditorId && resourceExtname =~ /^\\.html?$/i"
+        },
+        {
+          "command": "htmlInlinePreview.openSource",
+          "when": "activeCustomEditorId == htmlInlinePreview.preview"
+        },
+        {
+          "command": "htmlInlinePreview.openSourceToSide",
+          "when": "activeCustomEditorId == htmlInlinePreview.preview"
+        },
+        {
+          "command": "htmlInlinePreview.reload",
+          "when": "activeCustomEditorId == htmlInlinePreview.preview"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "check": "tsc -p jsconfig.json",
+    "test": "node --test",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}
